@@ -1,6 +1,7 @@
+
 function Logo() {
   return (
-    <h2>Noor's Bake Box</h2>
+    <h2 className="logo">Noor's Bake Box</h2>
   );
 }
 

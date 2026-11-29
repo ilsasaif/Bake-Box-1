@@ -1,3 +1,4 @@
+
 * {
   margin: 0;
   padding: 0;
@@ -14,6 +15,7 @@ section {
   padding: 55px 8%;
 }
 
+/* General Headings */
 h2 {
   text-align: center;
   color: #6b2638;
@@ -21,14 +23,34 @@ h2 {
   margin-bottom: 30px;
 }
 
-/* Header */
+/* BAKE BOX HEADER - ORIGINAL RED */
 header {
   background: #6b2638;
   color: white;
   padding: 22px 8%;
 }
 
-/* Products */
+header .logo {
+  color: white;
+  font-size: 20px;
+  text-align: left;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* BAKE BOX PRODUCTS */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -50,6 +72,7 @@ header {
   box-shadow: 0 10px 25px rgba(80, 35, 35, 0.16);
 }
 
+/* BAKE BOX BUTTONS - ORIGINAL RED */
 button {
   background: #6b2638;
   color: white;
@@ -64,7 +87,7 @@ button:hover {
   background: #8b394f;
 }
 
-/* Reviews and order */
+/* Reviews and Order */
 #reviews,
 #order {
   background: #f8e9df;
@@ -72,7 +95,7 @@ button:hover {
   border-radius: 18px;
 }
 
-/* Footer */
+/* BAKE BOX FOOTER - ORIGINAL COLOR */
 .footer {
   width: auto;
   margin: 24px 2.7% 10px;
@@ -81,7 +104,6 @@ button:hover {
   background: #2b2022;
   color: white;
   border-radius: 8px;
-
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -114,7 +136,7 @@ button:hover {
   line-height: 1.4;
 }
 
-/* Stock labels */
+/* Stock Labels */
 .sold-out {
   color: #c62828;
   background: #ffebee;
@@ -138,7 +160,7 @@ button:hover {
   cursor: not-allowed;
 }
 
-/* Mobile layout */
+/* BAKE BOX MOBILE LAYOUT */
 @media (max-width: 600px) {
   section {
     padding: 35px 5%;
@@ -160,4 +182,270 @@ button:hover {
   .footer-item p {
     font-size: 8px;
   }
+}
+
+/* ==================================
+   DREAM TRAVEL BUCKET LIST
+================================== */
+
+.travel-page {
+  min-height: 100vh;
+  padding: 60px 7%;
+  background: #FFFCF7;
+  color: #3D493C;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Travel Hero */
+.travel-hero {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 48px;
+  padding: 15px 0 10px;
+}
+
+.travel-hero .travel-eyebrow {
+  margin-bottom: 20px;
+  color: #A98467;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* Travel Main Heading */
+.travel-hero h1,
+.travel-page h1 {
+  max-width: 750px;
+  margin: 0 auto 20px;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 6vw, 68px);
+  line-height: 1.12;
+  font-weight: 500;
+  color: #A98467;
+  letter-spacing: -1px;
+}
+
+/* Travel Tagline */
+.travel-hero .travel-tagline {
+  max-width: 540px;
+  margin: 0 auto 25px;
+  color: #817B70;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.travel-page > p {
+  text-align: center;
+  color: #817B70;
+  font-size: 16px;
+  margin-bottom: 42px;
+}
+
+/* Destination Count */
+.travel-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #F0F3EC;
+  border: 1px solid #E0E7DA;
+  border-radius: 40px;
+  color: #53684D;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.travel-count span:first-child {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: #53684D;
+}
+
+/* Destination Grid */
+.destination-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* Destination Cards */
+.destination-card {
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #EEE7DA;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(70, 70, 50, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px rgba(70, 70, 50, 0.11);
+}
+
+/* Destination Photos */
+.destination-image {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #F2EEE6;
+}
+
+.destination-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.destination-card:hover .destination-image img {
+  transform: scale(1.04);
+}
+
+/* Photo Status */
+.destination-image .destination-status {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 4px;
+  background: #FFFCF7;
+  color: #53684D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* Destination Information */
+.destination-info {
+  padding: 24px 26px 28px;
+}
+
+.destination-info .destination-country {
+  margin: 0 0 8px;
+  color: #A98467;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.destination-info h2 {
+  margin: 0 0 12px;
+  text-align: left;
+  color: #53684D;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 600;
+}
+
+.destination-info .destination-description {
+  margin: 0;
+  color: #817B70;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Travel Empty State */
+.travel-empty {
+  text-align: center;
+  padding: 30px;
+  color: #817B70;
+  background: #FFFFFF;
+  border-radius: 12px;
+}
+
+/* Travel Buttons - Keep Separate from Bake Box */
+.travel-page button {
+  background: #B98282;
+  color: #FFFFFF;
+}
+
+.travel-page button:hover {
+  background: #A56D6D;
+}
+
+/* Travel Responsive Design */
+@media (max-width: 700px) {
+  .travel-page {
+    padding: 40px 5%;
+  }
+
+  .destination-list {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .destination-image {
+    height: 250px;
+  }
+
+  .destination-info {
+    padding: 22px;
+  }
+
+  
+.travel-hero {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 48px;
+  padding: 35px 20px;
+  background: #F7F1E9;
+  border: 1px solid #E8DCCB;
+  border-radius: 18px;
+}
+
+.travel-hero .travel-eyebrow {
+  margin-bottom: 20px;
+  color: #A98467;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.travel-hero h1 {
+  margin-bottom: 20px;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  color: #A98467;
+}
+
+.travel-hero .travel-tagline {
+  max-width: 540px;
+  margin: 0 auto 25px;
+  color: #777566;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.travel-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #FFFFFF;
+  border: 1px solid #E5D8C7;
+  border-radius: 40px;
+  color: #53684D;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+  }
+
+
+.destination-description {
+  display: block;
+  color: #5c514b;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 10px;
 }
