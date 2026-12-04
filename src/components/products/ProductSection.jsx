@@ -14,6 +14,7 @@ function ProductSection() {
             price={product.price}
             inStock={product.inStock}
             left={product.left}
+            description={product.description}
           />
         ))}
       </div>
