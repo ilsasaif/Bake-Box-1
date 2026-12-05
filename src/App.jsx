@@ -1,8 +1,9 @@
 
-import CartBadge from "./practice/CartBadge.jsx";
+import StepGoalTracker from "./practice/StepGoalTracker.jsx";
 
 function App() {
-  return <CartBadge />;
+  return <StepGoalTracker />;
 }
 
 export default App;
+
