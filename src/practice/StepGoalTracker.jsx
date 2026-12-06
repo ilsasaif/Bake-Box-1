@@ -1,18 +1,22 @@
 
 import { useState } from "react";
+import "./StepGoalTracker.css";
 
 function StepGoalTracker() {
   const [steps, setSteps] = useState(0);
   const [goal, setGoal] = useState(5000);
 
-  const progress = Math.min(Math.round((steps / goal) * 100), 100);
+  const progress = Math.min(
+    Math.round((steps / goal) * 100),
+    100
+  );
 
   function reset() {
     setSteps(0);
   }
 
   return (
-    <div>
+    <div className="step-tracker">
       <h2>My Step Goal Tracker</h2>
 
       <p>Steps: {steps}</p>
