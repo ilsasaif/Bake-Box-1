@@ -1,7 +1,16 @@
 
 import { useState } from "react";
 
-function ProductCard({ name, price, inStock, left, description }) {
+function ProductCard({
+  id,
+  name,
+  price,
+  inStock,
+  left,
+  description,
+  isInCart = false,
+  onToggleCart = () => {},
+}) {
   const [qty, setQty] = useState(1);
   const [soldOut, setSoldOut] = useState(!inStock);
   const [showDetails, setShowDetails] = useState(false);
@@ -12,7 +21,6 @@ function ProductCard({ name, price, inStock, left, description }) {
   return (
     <div className="product-card">
       <h3>{name}</h3>
-
       <p>Rs {price}</p>
       <p>{description}</p>
 
@@ -21,21 +29,13 @@ function ProductCard({ name, price, inStock, left, description }) {
       ) : (
         <>
           {left > 0 && left < 5 && (
-            <p className="low-stock">
-              Only {left} left!
-            </p>
+            <p className="low-stock">Only {left} left!</p>
           )}
 
           <div>
-            <button onClick={() => setQty(Math.max(1, qty - 1))}>
-              -
-            </button>
-
+            <button onClick={() => setQty(Math.max(1, qty - 1))}>-</button>
             <span> {qty} </span>
-
-            <button onClick={() => setQty(qty + 1)}>
-              +
-            </button>
+            <button onClick={() => setQty(qty + 1)}>+</button>
           </div>
 
           <p>Line Total: Rs {total}</p>
@@ -54,6 +54,10 @@ function ProductCard({ name, price, inStock, left, description }) {
 
       <button onClick={() => setLiked(!liked)}>
         {liked ? "❤️ Liked" : "♡ Like"}
+      </button>
+
+      <button onClick={onToggleCart} disabled={soldOut && !isInCart}>
+        {isInCart ? "Remove from Cart" : "Add to Cart"}
       </button>
     </div>
   );
