@@ -1,14 +1,14 @@
 
-import { useState } from "react";
 import ProductCard from "./ProductCard";
 
-function ProductSection({ products = [], cart = [], onToggleCart }) {
-  const [search, setSearch] = useState("");
-
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.trim().toLowerCase())
-  );
-
+function ProductSection({
+  products = [],
+  cart = [],
+  onToggleCart = () => {},
+  search = "",
+  onSearchChange = () => {},
+  loading = false,
+}) {
   return (
     <section id="shop">
       <h2>Fresh from the oven</h2>
@@ -17,19 +17,19 @@ function ProductSection({ products = [], cart = [], onToggleCart }) {
         type="search"
         placeholder="Search products..."
         value={search}
-        onChange={(event) => setSearch(event.target.value)}
+        onChange={(event) => onSearchChange(event.target.value)}
         aria-label="Search products"
       />
 
-      <p>
-        Showing {filteredProducts.length} of {products.length} products
-      </p>
+      {loading && search.trim() !== "" && (
+        <p>Searching...</p>
+      )}
 
-      {filteredProducts.length === 0 ? (
+      {!loading && products.length === 0 ? (
         <p>No products match</p>
       ) : (
         <div className="products-grid">
-          {filteredProducts.map((product) => (
+          {products.map((product) => (
             <ProductCard
               key={product.id}
               id={product.id}
