@@ -1,12 +1,8 @@
 
-import CourseFinder from "./practice/CourseFinder";
+import AstroWorld from "./practice/AstroWorld";
 
 function App() {
-  return (
-    <div>
-      <CourseFinder />
-    </div>
-  );
+  return <AstroWorld />;
 }
 
 export default App;

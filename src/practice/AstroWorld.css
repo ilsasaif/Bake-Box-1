@@ -1,0 +1,521 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.astro-page {
+  background: #080b1b;
+  color: #f5f3ff;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.astro-header {
+  min-height: 75px;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #252744;
+}
+
+.astro-logo {
+  color: #b8a5ff;
+  font-size: 21px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.astro-header nav {
+  display: flex;
+  gap: 30px;
+}
+
+.astro-header nav a {
+  color: #c5c3d8;
+  text-decoration: none;
+}
+
+.astro-header nav a:hover {
+  color: white;
+}
+
+.favorite-nav,
+.planet-tools button {
+  background: #292044;
+  color: white;
+  border: 1px solid #64509c;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.astro-hero {
+  min-height: 490px;
+  padding: 75px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background:
+    radial-gradient(ellipse at 80% 50%, #30214d 0%, transparent 48%),
+    #0b1024;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 480px;
+}
+
+.eyebrow {
+  color: #b59aff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero-content h1 {
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: 1.05;
+  margin: 18px 0;
+}
+
+.hero-content h1 span {
+  color: #b49aff;
+}
+
+.hero-description {
+  color: #b6b4cb;
+  line-height: 1.8;
+  max-width: 430px;
+}
+
+.explore-button {
+  display: inline-block;
+  margin-top: 20px;
+  background: #8d6bda;
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 22px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.solar-art {
+  position: relative;
+  width: 330px;
+  height: 330px;
+  flex-shrink: 0;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #77709a55;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-one {
+  width: 150px;
+  height: 150px;
+}
+
+.orbit-two {
+  width: 235px;
+  height: 235px;
+}
+
+.orbit-three {
+  width: 315px;
+  height: 315px;
+}
+
+.sun {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3bd, #ffae49, #e46c34);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 55px #ffb34d99;
+}
+
+.planet-art {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.planet-art-one {
+  width: 24px;
+  height: 24px;
+  background: #b9a0a0;
+  top: 20px;
+  left: 145px;
+}
+
+.planet-art-two {
+  width: 35px;
+  height: 35px;
+  background: #bd7951;
+  bottom: 55px;
+  left: 20px;
+}
+
+.planet-art-three {
+  width: 45px;
+  height: 45px;
+  background: #6e9ed1;
+  top: 70px;
+  right: 0;
+}
+
+.planet-section {
+  padding: 75px 8%;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.section-heading h2,
+.about-section h2 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.section-heading > p {
+  color: #a9a7bf;
+}
+
+.planet-tools {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.planet-tools input {
+  flex: 1;
+  max-width: 400px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  border: 1px solid #393452;
+  background: #13172e;
+  color: white;
+  outline: none;
+}
+
+.planet-tools input:focus {
+  border-color: #a78bfa;
+}
+
+.planet-tools button.filter-active {
+  background: #8d6bda;
+}
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.planet-card {
+  position: relative;
+  background: #14182e;
+  border: 1px solid #292d4b;
+  border-radius: 14px;
+  padding: 20px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.planet-card:hover {
+  transform: translateY(-6px);
+  border-color: #9276ce;
+}
+
+.planet-visual {
+  height: 145px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #292449, transparent 70%);
+}
+
+.planet-ball {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  box-shadow: inset -15px -10px 20px #0007,
+    0 0 25px #ffffff20;
+}
+
+.mercury {
+  background: radial-gradient(circle at 30% 25%, #d8c9bd, #8b817c 65%, #554b4a);
+}
+
+.venus {
+  background: radial-gradient(circle at 30% 25%, #ffe2a0, #c88748 65%, #70452f);
+}
+
+.earth {
+  background: radial-gradient(circle at 30% 25%, #85d6ff, #2176bd 55%, #174b65);
+}
+
+.mars {
+  background: radial-gradient(circle at 30% 25%, #ffb080, #c65337 65%, #743326);
+}
+
+.jupiter {
+  background: repeating-linear-gradient(
+    0deg, #c98b63 0px, #f1c59a 12px,
+    #a9684b 22px, #e3b38c 31px
+  );
+}
+
+.saturn {
+  background: radial-gradient(circle at 30% 25%, #f6dda4, #b99a64 65%, #78603f);
+  position: relative;
+}
+
+.saturn::after {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 40px;
+  border: 8px solid #d7bd8c;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+}
+
+.uranus {
+  background: radial-gradient(circle at 30% 25%, #c5f5f3, #66b9c2 65%, #39777e);
+}
+
+.neptune {
+  background: radial-gradient(circle at 30% 25%, #8cbaff, #345db6 65%, #1e316c);
+}
+
+.planet-type {
+  color: #a995e7;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.planet-card h3 {
+  font-size: 23px;
+  margin: 8px 0;
+}
+
+.planet-distance {
+  color: #aaa9c0;
+  font-size: 12px;
+}
+
+.heart-button {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+  color: #f1a3c2;
+  background: transparent;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.details-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px;
+  color: #d4c5ff;
+  background: #292044;
+  border: 1px solid #59477f;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.details-button:hover {
+  background: #49346f;
+}
+
+.no-results {
+  color: #b6b4cb;
+  text-align: center;
+  padding: 35px;
+}
+
+.about-section {
+  padding: 75px 10%;
+  text-align: center;
+  background: linear-gradient(120deg, #17132e, #101a36);
+}
+
+.about-section > p:not(.eyebrow) {
+  max-width: 650px;
+  margin: 20px auto;
+  color: #b6b4cb;
+  line-height: 1.8;
+}
+
+.space-stat {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-top: 40px;
+}
+
+.space-stat div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.space-stat strong {
+  color: #c0a9ff;
+  font-size: 36px;
+}
+
+.space-stat span {
+  color: #aaa9c0;
+}
+
+.astro-footer {
+  text-align: center;
+  padding: 35px 15px;
+  background: #070918;
+  color: #a9a7bf;
+  line-height: 1.7;
+}
+
+.astro-footer h3 {
+  color: #c2adff;
+  letter-spacing: 3px;
+}
+
+.planet-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #050713dd;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: #191a35;
+  border: 1px solid #67518e;
+  border-radius: 18px;
+  padding: 35px;
+  text-align: center;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-planet {
+  display: grid;
+  place-items: center;
+  padding: 15px;
+}
+
+.modal-planet .planet-ball {
+  width: 115px;
+  height: 115px;
+}
+
+.planet-info {
+  margin-top: 20px;
+  padding: 12px;
+  background: #10132a;
+  border-radius: 8px;
+  text-align: left;
+  color: #c7c3dc;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .planet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .astro-hero {
+    padding: 55px 7%;
+  }
+
+  .solar-art {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 600px) {
+  .astro-header {
+    flex-wrap: wrap;
+  }
+
+  .astro-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .astro-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .solar-art {
+    transform: scale(0.8);
+    margin: -20px 0;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .planet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-tools {
+    flex-direction: column;
+  }
+
+  .planet-tools input {
+    max-width: none;
+  }
+
+  .space-stat {
+    gap: 25px;
+  }
+
+  .section-heading h2,
+  .about-section h2 {
+    font-size: 29px;
+  }
+}
